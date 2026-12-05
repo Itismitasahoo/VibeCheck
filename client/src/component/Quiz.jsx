@@ -43,20 +43,26 @@ function Quiz() {
       let response;
 
       if (comparison && firstProfile) {
-        response = await axios.post("http://localhost:5000/api/vibe/compare", {
-          firstProfile,
-          secondProfile: { mood, energy, weekend, music },
-        });
+        response = await axios.post(
+          `${import.meta.env.VITE_API_URL}/api/vibe/compare`,
+          {
+            firstProfile,
+            secondProfile: { mood, energy, weekend, music },
+          },
+        );
 
         setResult(response.data.result);
         setDimensions([]);
       } else {
-        response = await axios.post("http://localhost:5000/api/vibe/analyze", {
-          mood,
-          energy,
-          weekend,
-          music,
-        });
+        response = await axios.post(
+          `${import.meta.env.VITE_API_URL}/api/vibe/analyze`,
+          {
+            mood,
+            energy,
+            weekend,
+            music,
+          },
+        );
 
         setResult(response.data.result);
         setDimensions(response.data.dimensions);
